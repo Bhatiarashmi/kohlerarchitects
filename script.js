@@ -330,10 +330,28 @@
         document.getElementById("lightboxClose").focus();
     }
 
+    function openGallery(files, caption) {
+        gallery = files.map((f) => f.trim().replace(/^images\//, ""));
+        galleryTitle = caption || "Kohler Architects";
+        index = 0;
+        lastFocus = document.activeElement;
+        lightbox.hidden = false;
+        document.body.style.overflow = "hidden";
+        render();
+        document.getElementById("lightboxClose").focus();
+    }
+
     document.querySelectorAll(".award-logo, .press-clip").forEach((img) => {
         img.setAttribute("tabindex", "0");
         img.setAttribute("role", "button");
-        const activate = () => openImage(img.getAttribute("src"), img.getAttribute("alt") || "Kohler Architects");
+        const activate = () => {
+            const g = img.getAttribute("data-gallery");
+            if (g) {
+                openGallery(g.split(","), img.getAttribute("alt") || "Kohler Architects");
+            } else {
+                openImage(img.getAttribute("src"), img.getAttribute("alt") || "Kohler Architects");
+            }
+        };
         img.addEventListener("click", activate);
         img.addEventListener("keydown", (e) => {
             if (e.key === "Enter" || e.key === " ") {
